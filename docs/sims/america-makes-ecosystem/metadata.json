@@ -1,7 +1,7 @@
 {
   "title": "The America Makes Ecosystem",
   "creator": "Dan McCreary",
-  "subject": "High School Geometry",
+  "subject": "Introduction to 3D Printing",
   "description": "Interactive MicroSim for the america makes ecosystem",
   "date": "2026-05-08",
   "educational": {
@@ -11,7 +11,7 @@
       "11",
       "12"
     ],
-    "subjectArea": "Mathematics",
+    "subjectArea": "Engineering",
     "topic": "The America Makes Ecosystem",
     "learningObjectives": [
       "TODO: Add learning objectives"

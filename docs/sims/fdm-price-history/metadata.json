@@ -1,7 +1,7 @@
 {
   "title": "FDM Printer Price Decline (2009\u20132024)",
   "creator": "Dan McCreary",
-  "subject": "High School Geometry",
+  "subject": "Introduction to 3D Printing",
   "description": "Interactive MicroSim for fdm printer price decline (2009\u20132024)",
   "date": "2026-05-08",
   "educational": {
@@ -11,7 +11,7 @@
       "11",
       "12"
     ],
-    "subjectArea": "Mathematics",
+    "subjectArea": "Engineering",
     "topic": "FDM Printer Price Decline (2009\u20132024)",
     "learningObjectives": [
       "TODO: Add learning objectives"
