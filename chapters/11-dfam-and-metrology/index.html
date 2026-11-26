@@ -1791,11 +1791,26 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#worked-example-will-the-pin-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Worked Example: Will the Pin Fit?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Worked Example: Will the Pin Fit?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#diagram-dfam-rules-explorer" class="md-nav__link">
     <span class="md-ellipsis">
       Diagram: DfAM Rules Explorer
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -2051,6 +2066,53 @@ Here's a way to think about the 45° rule that makes it stick: you're essentiall
 </tr>
 </tbody>
 </table>
+<h3 id="worked-example-will-the-pin-fit">Worked Example: Will the Pin Fit?<a class="headerlink" href="#worked-example-will-the-pin-fit" title="Permanent link">¶</a></h3>
+<p>The allowance table is a starting point. The only way to know whether a fit survived printing is to measure both parts and do a little arithmetic. Let's work through a common case: a 10 mm pin that must slide through a hole in a printed bracket.</p>
+<p>First, two terms. <strong>Diametral clearance</strong> is the hole diameter minus the pin diameter — the total gap across the hole. (Radial clearance, the gap on one side when the pin sits centered, is half of that.) <strong>Nominal clearance</strong> is the clearance on paper, in your CAD model. Following the table, you design the pin at 10.00 mm and the hole at 10.40 mm, so the nominal clearance is 0.40 mm.</p>
+<p>Printed holes and pins are never perfectly round, so a single caliper reading can fool you. Measure the hole at three angles (0°, 60°, and 120°) with the inside jaws of your calipers. Then measure the pin at the same three angles with the outside jaws, and keep the smallest and largest reading for each part.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Record All Three Readings</p>
+<p><a class="glightbox" data-type="image" data-width="100%" data-height="auto" href="../../img/mascot/tip.png" data-desc-position="bottom"><img src="../../img/mascot/tip.png" class="mascot-admonition-img" alt="Benchy gives practical advice"></a>
+Write down every reading, not just the one that looks right. The spread between your smallest and largest diameter shows how out-of-round the part printed, and that spread often decides whether your pin slides or sticks.</p>
+</div>
+<p>Here is what one student recorded for the pin and the bracket hole, in millimeters:</p>
+<table>
+<thead>
+<tr>
+<th>Part (CAD size)</th>
+<th>0°</th>
+<th>60°</th>
+<th>120°</th>
+<th>Smallest</th>
+<th>Largest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hole (10.40 mm)</td>
+<td>10.22</td>
+<td>10.15</td>
+<td>10.25</td>
+<td>10.15</td>
+<td>10.25</td>
+</tr>
+<tr>
+<td>Pin (10.00 mm)</td>
+<td>10.08</td>
+<td>10.04</td>
+<td>10.10</td>
+<td>10.04</td>
+<td>10.10</td>
+</tr>
+</tbody>
+</table>
+<p>The tightest fit happens where the smallest hole reading meets the largest pin reading. The loosest fit happens where the largest hole reading meets the smallest pin reading. Those two cases give the <strong>minimum clearance</strong> <span class="arithmatex">\( C_{\min} \)</span> and the <strong>maximum clearance</strong> <span class="arithmatex">\( C_{\max} \)</span>:</p>
+<div class="arithmatex">\[ C_{\min} = D_{\text{hole, min}} - d_{\text{pin, max}} = 10.15 - 10.10 = 0.05 \text{ mm} \]</div>
+<div class="arithmatex">\[ C_{\max} = D_{\text{hole, max}} - d_{\text{pin, min}} = 10.25 - 10.04 = 0.21 \text{ mm} \]</div>
+<p>Both numbers are positive, so this is still a <strong>clearance fit</strong>, with a gap at every angle. If both were negative, you'd have an <strong>interference fit</strong>, where the pin has to be forced in. If <span class="arithmatex">\( C_{\min} \)</span> were negative but <span class="arithmatex">\( C_{\max} \)</span> positive, you'd have a <strong>transition fit</strong> that might slide or might jam depending on how the pin is turned. Even so, 0.05 mm at the tight spot is very little room for PLA, so expect this pin to bind at one angle and slide at another. The 0.40 mm you designed has shrunk to between 0.05 and 0.21 mm.</p>
+<p>Where did the clearance go? Compare each part with its CAD size. The hole printed 0.15–0.25 mm undersized, and the pin printed 0.04–0.10 mm oversized — the over-sizing of external features from the last row of the table. Both errors eat into the same gap. That's the key lesson of this example: a fit depends on two parts, and each one brings its own printing error.</p>
+<p>Now you have numbers instead of guesses. To bring the tightest clearance back to about 0.20 mm, you need 0.15 mm more room. You could redesign the hole at 10.55 mm, shrink the pin to 9.85 mm, or split the difference between them. Then reprint, re-measure, and run the calculation again. That's the engineering design process in miniature: prototype, measure, iterate.</p>
+<p><em>Thanks to Sina Esfahani, OmniTechs, for suggesting this worked example.</em></p>
 <h4 id="diagram-dfam-rules-explorer">Diagram: DfAM Rules Explorer<a class="headerlink" href="#diagram-dfam-rules-explorer" title="Permanent link">¶</a></h4>
 <iframe src="../../sims/dfam-rules-explorer/main.html" width="100%" height="540px" scrolling="no"></iframe>
 

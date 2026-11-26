@@ -1,7 +1,7 @@
 {
   "title": "Subtractive vs. Additive Manufacturing \u2014 Side-by-Side Comparison",
   "creator": "Dan McCreary",
-  "subject": "High School Geometry",
+  "subject": "Introduction to 3D Printing",
   "description": "Interactive MicroSim for subtractive vs. additive manufacturing \u2014 side-by-side comparison",
   "date": "2026-05-08",
   "educational": {
@@ -11,7 +11,7 @@
       "11",
       "12"
     ],
-    "subjectArea": "Mathematics",
+    "subjectArea": "Engineering",
     "topic": "Subtractive vs. Additive Manufacturing \u2014 Side-by-Side Comparison",
     "learningObjectives": [
       "TODO: Add learning objectives"
