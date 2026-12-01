@@ -1,7 +1,7 @@
 ---
 title: The America Makes Ecosystem
 description: Interactive vis-network MicroSim for the america makes ecosystem.
-image: /sims/america-makes-ecosystem/america-makes-ecosystem.png
+image: sims/america-makes-ecosystem/america-makes-ecosystem.png
 og:image: /sims/america-makes-ecosystem/america-makes-ecosystem.png
 twitter:image: /sims/america-makes-ecosystem/america-makes-ecosystem.png
 social:

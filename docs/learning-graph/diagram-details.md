@@ -8,7 +8,7 @@
 
 **Total elements:** 4
 
-### [FDM Printer Price Decline (2009–2024)](../chapters/01-foundations-and-history/index.md#diagram-fdm-printer-price-decline-2009–2024)
+### [FDM Printer Price Decline (2009–2024)](../chapters/01-foundations-and-history/index.md#diagram-fdm-printer-price-decline-20092024)
 - **Status:** Specified
 - **Type:** Unknown
 - **Bloom's Taxonomy:** Not specified
@@ -16,7 +16,7 @@
 - **Difficulty:** Easy
 - **Learning Objective:** Students will *interpret* (Bloom L2 — Understand) how patent expiration and open-source development drove the price of desktop FDM printers down by mo...
 
-### [Subtractive vs. Additive Manufacturing — Side-by-Side Comparison](../chapters/01-foundations-and-history/index.md#diagram-subtractive-vs-additive-manufacturing-—-side-by-side-comparison)
+### [Subtractive vs. Additive Manufacturing — Side-by-Side Comparison](../chapters/01-foundations-and-history/index.md#diagram-subtractive-vs-additive-manufacturing-side-by-side-comparison)
 - **Status:** Specified
 - **Type:** Microsim
 - **Bloom's Taxonomy:** Not specified

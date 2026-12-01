@@ -8,6 +8,18 @@ site_description: 'An interactive intelligent textbook with MicroSims to teach h
 site_author: 'Dan McCreary'
 site_url: 'https://dmccreary.github.io/3d-printing-course/'
 
+# Social preview meta tags (og:image / twitter:image, driven by each page's
+# `image:` frontmatter) are implemented as a theme override in
+# overrides/main.html, NOT as a `hooks:` entry. `hooks:` (Python
+# post-processing) is unsupported under Zensical, but template overrides are
+# supported by both builders since they're plain Jinja/MiniJinja. This
+# replaces the old plugins/social_override.py hook, which rewrote the
+# `social` plugin's auto-generated og:image/twitter:image tags via regex
+# post-processing -- a technique a Jinja override can't replicate, so pages
+# with `image:` frontmatter also need `social: {cards: false}` to suppress
+# the plugin's own auto-card and avoid two competing og:image tags. See
+# overrides/main.html for the logic. Verify with `bk-check-social-cover`.
+
 # Repository
 repo_name: 'GitHub Repo'
 repo_url: 'https://github.com/dmccreary/3d-printing-course'
@@ -169,6 +181,12 @@ nav:
 # Theme configuration
 theme:
   name: material
+  # `variant: classic` tells Zensical to render the Material-for-MkDocs look;
+  # mkdocs-material itself ignores this key (harmless under the old builder).
+  variant: classic
+  # overrides/main.html extends base.html's extrahead block for the social
+  # preview meta tags described above.
+  custom_dir: overrides
   # Once a logo is generated, point this at docs/img/logo.png or a mascot pose:
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
@@ -238,24 +256,31 @@ extra_javascript:
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
 
-# Exclude prompt scratch files and TODOs from build/search/sitemap
+# Exclude prompt scratch files and TODOs from build/search/sitemap.
+# Substring-match globs (not prefix-anchored) so a filename like
+# `mascot-image-prompts.md` is still caught, not just names starting with
+# "image-prompt"/"cover-prompt".
 exclude_docs: |
-  **/image-prompt*.md
-  **/image-prompts*.md
-  **/cover-prompt.md
-  img/image-cover-prompt.md
+  **/*image-prompt*.md
+  **/*cover-prompt*.md
   **/TODO.md
 
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
+# No `watch:` block: both builders already watch docs_dir and the config
+# file natively, with or without an explicit `watch:` entry for them. A
+# `watch:` entry matching the config's own filename (`mkdocs.yml`) used to
+# also trigger a real Zensical bug (zensical/zensical#934 -- `zensical
+# build` silently emitting zero pages), fixed upstream in v0.0.62, but the
+# block itself was always redundant on both builders, bug or no bug.
 
-# Python hooks — run at build time (not shipped to the site).
-# social_override: sets og:image to cover.png on any page that lacks a
-# page-level `image:` frontmatter key, ensuring consistent social previews.
+# MkDocs-only guard: log a warning when someone previews this book with
+# `mkdocs serve`. MkDocs doesn't rewrite relative <iframe src> paths, so
+# MicroSims embedded from top-level pages show as broken frames there.
+# Zensical never loads `hooks:` entries, and the hook stays silent on
+# `mkdocs build`, so `mkdocs build --strict` is unaffected. Do NOT add
+# page-output logic to a hook -- see the social preview note at the top of
+# this file.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 # Copyright
 copyright: 'Copyright &copy; 2026 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.'

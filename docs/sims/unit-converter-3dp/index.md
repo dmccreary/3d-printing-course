@@ -1,7 +1,7 @@
 ---
 title: Unit Conversion MicroSim
 description: Interactive p5.js MicroSim for unit conversion microsim.
-image: /sims/unit-converter-3dp/unit-converter-3dp.png
+image: sims/unit-converter-3dp/unit-converter-3dp.png
 og:image: /sims/unit-converter-3dp/unit-converter-3dp.png
 twitter:image: /sims/unit-converter-3dp/unit-converter-3dp.png
 social:

@@ -1,7 +1,7 @@
 ---
 title: FDM Printer Price Decline (2009–2024)
 description: Interactive Chart.js MicroSim for fdm printer price decline (2009–2024).
-image: /sims/fdm-price-history/fdm-price-history.png
+image: sims/fdm-price-history/fdm-price-history.png
 og:image: /sims/fdm-price-history/fdm-price-history.png
 twitter:image: /sims/fdm-price-history/fdm-price-history.png
 social:

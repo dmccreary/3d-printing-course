@@ -1,5 +1,5 @@
 ---
-title: Resin Printing: SLA, MSLA, and DLP
+title: 'Resin Printing: SLA, MSLA, and DLP'
 description: Vat photopolymerization processes, resin printer anatomy, exposure settings, resin support strategies, wash-and-cure workflow, IPA handling, PPE requirements, and modern mono-LCD and large-format advances.
 generated_by: claude skill chapter-content-generator
 date: 2026-05-07 23:09:02

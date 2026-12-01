@@ -1,7 +1,7 @@
 ---
 title: Subtractive vs. Additive Manufacturing — Side-by-Side Comparison
 description: Interactive p5.js MicroSim for subtractive vs. additive manufacturing — side-by-side comparison.
-image: /sims/sub-vs-add-comparison/sub-vs-add-comparison.png
+image: sims/sub-vs-add-comparison/sub-vs-add-comparison.png
 og:image: /sims/sub-vs-add-comparison/sub-vs-add-comparison.png
 twitter:image: /sims/sub-vs-add-comparison/sub-vs-add-comparison.png
 social:
