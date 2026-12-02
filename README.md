@@ -1,5 +1,6 @@
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/3d-printing-course/)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -15,7 +16,7 @@ Visit the published textbook at [dmccreary.github.io/3d-printing-course](https:/
 
 This project is an interactive intelligent textbook for high-school students learning additive manufacturing. It covers the history of 3D printing, ISO/ASTM 52900 process families, CAD, slicing, FDM and resin workflows, materials science, DfAM, troubleshooting, safety, AI in additive manufacturing, and college-credit or workforce pathways.
 
-The book is built with MkDocs Material and combines long-form chapter content with quizzes, a glossary, an FAQ, a teacher's guide, a 292-concept learning graph, and a large catalog of browser-based MicroSims.
+The book is built with MkDocs Material (and also builds with Zensical, the Rust-based successor to MkDocs from the same team) and combines long-form chapter content with quizzes, a glossary, an FAQ, a teacher's guide, a 292-concept learning graph, and a large catalog of browser-based MicroSims.
 
 ## Branch Layout
 
@@ -85,25 +86,23 @@ The source branch contains `mkdocs.yml` and the full `docs/` tree. The `gh-pages
 
 ```bash
 pip install mkdocs mkdocs-material "mkdocs-material[imaging]" mkdocs-glightbox
+pip install zensical                 # the new one
 ```
 
 ### Run the book locally
 
 ```bash
 mkdocs serve
+# or: zensical serve
 ```
 
 Then open `http://localhost:8000`.
 
 ### Publish updates
 
-If your workflow uses MkDocs deployment directly:
-
-```bash
-mkdocs gh-deploy
-```
-
-If you use a custom deploy flow, keep `main` as the authoring source and `gh-pages` as the generated output branch.
+Every push to `main` builds and deploys automatically via
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) (GitHub Actions →
+GitHub Pages). There is no manual deploy step.
 
 ## Repository Structure
 
